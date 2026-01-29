@@ -1,5 +1,5 @@
 import { bind } from 'decko';
-import { Component, h } from 'preact';
+import { Component, h, createRef } from 'preact';
 import { Xterm, XtermOptions } from './xterm';
 import { MobileInput } from './mobile-input';
 import { detectPlatform, PlatformInfo } from '../../utils/platform';
@@ -19,6 +19,7 @@ interface State {
 export class Terminal extends Component<Props, State> {
     private container: HTMLElement;
     private xterm: Xterm;
+    private mobileInput = createRef<MobileInput>();
 
     constructor(props: Props) {
         super();
@@ -40,15 +41,30 @@ export class Terminal extends Component<Props, State> {
     }
 
     render({ id }: Props, { modal, platform }: State) {
+        const handleTouch = () => {
+            if (platform.isIOS) {
+                // xterm.jsの選択操作などを妨げないよう、デフォルトは防がない
+                this.mobileInput.current?.focusInput();
+            }
+        };
+
         return (
-            <div id={id} class={platform.isIOS ? 'mobile-terminal' : ''} ref={c => { this.container = c as HTMLElement; }}>
+            <div
+                id={id}
+                class={platform.isIOS ? 'mobile-terminal' : ''}
+                ref={c => {
+                    this.container = c as HTMLElement;
+                }}
+                onClick={handleTouch}
+                onTouchEnd={handleTouch}
+            >
                 <Modal show={modal}>
                     <label class="file-label">
                         <input onChange={this.sendFile} class="file-input" type="file" multiple />
                         <span class="file-cta">Choose files…</span>
                     </label>
                 </Modal>
-                {platform.isIOS && <MobileInput onInput={this.handleMobileInput} />}
+                {platform.isIOS && <MobileInput ref={this.mobileInput} onInput={this.handleMobileInput} />}
             </div>
         );
     }

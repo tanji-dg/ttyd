@@ -101,6 +101,7 @@ export class Xterm {
     private reconnect = true;
     private doReconnect = true;
     private closeOnDisconnect = false;
+    private isMobile = false;
 
     private writeFunc = (data: ArrayBuffer) => this.writeData(new Uint8Array(data));
 
@@ -153,6 +154,7 @@ export class Xterm {
 
     @bind
     public open(parent: HTMLElement, isMobile: boolean = false) {
+        this.isMobile = isMobile;
         const termOptions = { ...this.options.termOptions };
         if (isMobile) {
             termOptions.disableStdin = true;
@@ -278,7 +280,9 @@ export class Xterm {
 
         this.doReconnect = this.reconnect;
         this.initListeners();
-        terminal.focus();
+        if (!this.isMobile) {
+            terminal.focus();
+        }
     }
 
     @bind

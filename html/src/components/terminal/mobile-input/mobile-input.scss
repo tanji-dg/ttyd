@@ -6,14 +6,75 @@
   z-index: 1000;
   padding-bottom: env(safe-area-inset-bottom, 0);
   background: #1c1c1e;
+
+  &.mode-line {
+    background: #2c2c2e;
+    padding-top: 8px;
+  }
+}
+
+.mobile-line-input-wrapper {
+  display: flex;
+  align-items: center;
+  padding: 0 8px 8px;
+  gap: 8px;
+}
+
+.mobile-line-prompt {
+  color: #0a84ff;
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.mobile-visible-input {
+  flex: 1;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #3a3a3c;
+  border-radius: 6px;
+  background: #000;
+  color: #fff;
+  font-family: monospace;
+  font-size: 16px;
+  outline: none;
+
+  &:focus {
+    border-color: #0a84ff;
+  }
+}
+
+.mobile-line-send {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: #0a84ff;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+
+  &:active {
+    background: #0070e0;
+  }
 }
 
 .mobile-hidden-input {
   position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
   opacity: 0;
+  z-index: 9999; /* 最前面に */
+  cursor: text;
 }
 
 .mobile-keyboard-bar {
@@ -50,6 +111,12 @@
   &:active {
     background: #5a5a5c;
   }
+}
+
+.mobile-key-mode {
+  min-width: 50px;
+  background: #48484a;
+  font-size: 12px;
 }
 
 .mobile-key-arrow {
