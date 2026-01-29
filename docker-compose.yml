@@ -1,0 +1,10 @@
+version: '3'
+
+services:
+  ttyd-build:
+    build:
+      context: .
+      dockerfile: Dockerfile.build
+    volumes:
+      - .:/app
+    working_dir: /app
