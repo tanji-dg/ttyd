@@ -152,8 +152,12 @@ export class Xterm {
     }
 
     @bind
-    public open(parent: HTMLElement) {
-        this.terminal = new Terminal(this.options.termOptions);
+    public open(parent: HTMLElement, isMobile: boolean = false) {
+        const termOptions = { ...this.options.termOptions };
+        if (isMobile) {
+            termOptions.disableStdin = true;
+        }
+        this.terminal = new Terminal(termOptions);
         const { terminal, fitAddon, overlayAddon, clipboardAddon, webLinksAddon } = this;
         window.term = terminal as TtydTerminal;
         window.term.fit = () => {
