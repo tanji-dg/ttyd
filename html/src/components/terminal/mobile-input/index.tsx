@@ -203,7 +203,7 @@ export class MobileInput extends Component<Props, State> {
                     </button>
                     <div class="mobile-key-spacer" />
                     <button class="mobile-key mobile-key-mode" onClick={this.toggleInputMode}>
-                        {inputMode === 'direct' ? 'Direct' : 'Line'}
+                        {inputMode === 'direct' ? 'Line' : 'Direct'}
                     </button>
                     <button class="mobile-key mobile-key-arrow" onClick={() => this.sendSpecialKey('\x1b[A')}>
                         ↑
