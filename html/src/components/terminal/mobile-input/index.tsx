@@ -30,6 +30,8 @@ export class MobileInput extends Component<Props, State> {
 
     @bind
     public focusInput() {
+        if (!this.state.showKeyboard) return;
+
         if (this.state.inputMode === 'direct') {
             this.hiddenInput.current?.focus();
         } else {

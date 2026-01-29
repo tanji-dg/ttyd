@@ -41,9 +41,12 @@ export class Terminal extends Component<Props, State> {
     }
 
     render({ id }: Props, { modal, platform }: State) {
-        const handleTouch = () => {
+        const handleTouch = (e: Event) => {
             if (platform.isIOS) {
-                // xterm.jsの選択操作などを妨げないよう、デフォルトは防がない
+                const target = e.target as HTMLElement;
+                if (target.tagName === 'BUTTON' || target.closest('button') || target.tagName === 'INPUT') {
+                    return;
+                }
                 this.mobileInput.current?.focusInput();
             }
         };
